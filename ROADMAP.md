@@ -1,4 +1,4 @@
-<!-- Version: 1.0.0 — Last updated: 2026-09-05 -->
+<!-- Version: 1.0.0 — Last updated: 2026-12-19 -->
 
 # Roadmap
 
@@ -44,7 +44,7 @@ guarantee. Small, mostly unglamorous, all blocking.
 | **Working tier entitlements** | The evidence upload gate read a column that does not exist, so the only paid feature could not be switched on for anyone. |
 | **CI on every pull request** | `AGENTS.md` mandates four verification steps before merge. Until now all four ran only if someone remembered. |
 | **This file, and accurate docs** | `CONTRIBUTING.md` sent contributors to a roadmap that did not exist; `README.md` linked to a `docs/` directory that does not exist. |
-| **Drop the AI Studio import map** | `index.html` still carries a scaffold import map pointing React, recharts and lucide at a third-party CDN. Inert after bundling, but it has to go before a restrictive CSP is possible. |
+| **Drop the AI Studio import map** | Done: removed from `index.html` (see `CHANGELOG.md`). Tailwind is also compiled at build time, so a restrictive CSP is now unblocked. |
 
 ### Also in this bucket, not yet started
 
@@ -110,8 +110,8 @@ explicit human approval step before AI text is persisted.
 
 - **Assurance-ready export.** Structured/tagged output rather than
   print-to-PDF, and multi-year comparatives.
-- **Build-time Tailwind and a restrictive CSP.** Blocked on removing the CDN
-  script tag; tracked in `AGENTS.md` known gaps.
+- **A restrictive CSP.** Unblocked: Tailwind is compiled at build time and the
+  app shell loads no third-party script; tracked in `AGENTS.md` known gaps.
 - **Centralized origin/CORS policy** across Netlify Functions.
 - **Multi-organization membership.** `fetchMembership()` takes the first row it
   finds and there is no organization switcher, so a user belongs to exactly one

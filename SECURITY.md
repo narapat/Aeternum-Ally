@@ -1,4 +1,4 @@
-<!-- Version: 1.1.0 - Last updated: 2026-08-18 -->
+<!-- Version: 1.1.0 - Last updated: 2026-12-19 -->
 
 # Security Policy
 
@@ -43,7 +43,7 @@ The detailed evidence, issue/PR links, patches, and regression tests are maintai
 |---|---|---|
 | `extract-zip` symlink traversal advisory in Netlify development tooling ([#152](https://github.com/narapat/Aeternum-Ally/issues/152)) | High upstream advisory; reduced application exposure | Development-only transitive path, no application import, zero production audit findings, dependency regression test; waiting for an upstream patch |
 | Prompt-injection resilience is not systematic across all AI prompt templates | Medium hardening | AI actions require authenticated tenant membership; users review generated content before saving; raw AI content is not logged |
-| Tailwind is loaded from `cdn.tailwindcss.com` at runtime | Low hardening | HTTPS only; move Tailwind to the build and enforce CSP before handling higher-sensitivity production tenants |
+| No Content-Security-Policy header yet | Low hardening | Tailwind is compiled at build time and the app shell loads no third-party script, so a restrictive CSP (allowing only the Google Fonts origins) can now be added |
 | Netlify functions do not yet share one centralized origin/CORS policy | Low hardening | Sensitive newer routes enforce same-origin checks; Bearer auth, role checks, RLS, and internal-job authentication remain the authorization boundaries |
 | AI model validation is enforced by the database `CHECK`, but is not repeated at the function boundary | Low defense in depth | `organization_ai_settings.model` accepts only the configured Gemini model IDs |
 
