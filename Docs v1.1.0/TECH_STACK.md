@@ -1,4 +1,4 @@
-<!-- Version: 1.1.0 - Last updated: 2026-09-05 -->
+<!-- Version: 1.1.0 - Last updated: 2026-12-19 -->
 
 # Tech Stack & Deployment
 
@@ -157,7 +157,7 @@ Run via Supabase Dashboard → SQL Editor for each environment.
 
 | Service | Used for | Where |
 |---|---|---|
-| **Supabase** | Auth (email magic-link), Postgres, RLS, transactional emails (invite/magic-link templates) | All envs |
+| **Supabase** | Auth (email + password; emailed links for sign-up confirmation, invites and password reset), Postgres, RLS, transactional emails (invite/magic-link templates) | All envs |
 | **Google Gemini API** | AI generation: IROs, KPIs, sustainability statements, assessments, DMA, and Ally support | Authenticated AI functions and internal workers |
 | **Google Drive API** | Organization-owned evidence file selection | `google-drive.ts` and `google-callback.ts`; OAuth tokens stay server-side |
 | **Resend** | Platform-admin magic links and support/invite email delivery paths | Server-side functions only |

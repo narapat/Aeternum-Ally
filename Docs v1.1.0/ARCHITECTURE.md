@@ -1,4 +1,4 @@
-<!-- Version: 1.1.0 - Last updated: 2026-09-05 -->
+<!-- Version: 1.1.0 - Last updated: 2026-12-19 -->
 
 # Architecture Overview
 
@@ -16,7 +16,7 @@ Aeternum Ally is a multi-tenant SaaS web application that helps SMEs produce ESR
 ┌────────────────────────┐              ┌─────────────────────────────┐
 │  Supabase              │              │  Netlify Functions           │
 │  ├─ Postgres (RLS)     │◀─────────────│  ├─ AI + background jobs    │
-│  ├─ Auth (magic-link)  │  service-   │  ├─ invites + admin auth    │
+│  ├─ Auth (password)    │  service-   │  ├─ invites + admin auth    │
 │  └─ tenant data        │  role key   │  ├─ BYOK + Google Drive     │
 └────────────────────────┘              │  └─ evidence + Ally support │
                                         └──────────┬────────┬────────┘
@@ -43,7 +43,7 @@ Built with React 19, TypeScript 5.8, and Vite 6. Deployed as a static site on Ne
 | Per-org data | `useOrgData` hook — generic loader/saver for singleton tables |
 | Array data (assessments, KPIs, tasks) | Explicit CRUD via `dbService.ts` wrapper functions |
 | AI calls | `geminiService.ts` — all calls go through `/.netlify/functions/api`, never directly to Gemini |
-| UI styling | Tailwind CSS (CDN build in development; production migration to PostCSS pending) |
+| UI styling | Tailwind CSS 3.4, compiled at build time via PostCSS (`tailwind.config.js`, `index.css`); no runtime CDN |
 | Charts | recharts — materiality matrix scatter plot, KPI progress bars |
 | Icons | lucide-react |
 | File I/O | `read-excel-file`, `write-excel-file`, and `papaparse`; XLSX parsing is bounded and isolated in a Web Worker |
@@ -135,14 +135,16 @@ Server-only credential tables do not use the member-readable pattern. Grants are
 
 ## 3. Data Flow — Key Scenarios
 
-### 3.1 User Sign-in (Magic Link)
+### 3.1 User Sign-in (Email + Password)
 
 ```
-Browser → Supabase Auth (email magic-link) → email delivered
-User clicks link → Supabase sets session JWT in localStorage
+Browser → supabase.auth.signInWithPassword(email, password)
+Supabase Auth returns a session → supabase-js stores it in localStorage
 useAuth detects session → App renders main shell
 useOrganization loads membership row → role exposed to UI
 ```
+
+New accounts are created on the same screen with `supabase.auth.signUp` and confirmed from the email Supabase sends. "Forgot your password?" calls `resetPasswordForEmail` and always reports success, so the screen does not reveal whether an account exists; the emailed link opens a set-new-password dialog on the `PASSWORD_RECOVERY` event. Invitation links are covered in 3.3.
 
 ### 3.2 AI-Assisted Assessment (IRO Suggestions)
 
@@ -217,7 +219,7 @@ Role hierarchy (highest to lowest): `Owner → Admin → Manager → Consultant`
 | AI log confidentiality | Diagnostic metadata only; raw model output and snippets are not logged |
 | Session integrity | Supabase short-lived JWTs; refresh handled by client library |
 
-Remaining hardening items are tracked in [TECH_STACK.md](./TECH_STACK.md#known-gaps--hardening-backlog). The only open Dependabot item is the development-only `extract-zip` path tracked in issue #152; prompt-boundary consistency, build-time Tailwind/CSP, centralized origin handling, and function-level model revalidation remain defense-in-depth work.
+Remaining hardening items are tracked in [TECH_STACK.md](./TECH_STACK.md#known-gaps--hardening-backlog). The only open Dependabot item is the development-only `extract-zip` path tracked in issue #152; prompt-boundary consistency, a restrictive CSP, centralized origin handling, and function-level model revalidation remain defense-in-depth work.
 
 ---
 

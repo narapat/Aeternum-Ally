@@ -1,4 +1,4 @@
-<!-- Version: 1.1.0 - Last updated: 2026-09-05 -->
+<!-- Version: 1.1.0 - Last updated: 2026-12-19 -->
 
 # Deployment Guide
 
@@ -12,7 +12,7 @@ Step-by-step guide for deploying AeternumAlly. See [`TECH_STACK.md`](./TECH_STAC
 |---|---|---|
 | Frontend (SPA) | **Netlify** | Static build output (`dist/`) on Netlify CDN |
 | Backend (API) | **Netlify Functions** | `netlify/functions/*.ts` deployed as serverless functions |
-| Database + Auth | **Supabase** | Postgres, Row-Level Security, Auth (magic link / invite emails) |
+| Database + Auth | **Supabase** | Postgres, Row-Level Security, Auth (email + password; confirmation, invite and password-reset emails) |
 | AI | **Google Gemini API** | Called server-side only, key never exposed to browser |
 | Evidence integration | **Google Drive API** | Organization-owned OAuth connection; provider tokens remain server-side |
 | Transactional email | **Resend / Supabase SMTP** | Platform-admin links and application email delivery paths |
@@ -335,7 +335,7 @@ Before opening to real customers, work through this list. See [`TECH_STACK.md`](
 - [ ] `error_log` rejects anonymous inserts, forged user IDs, and non-member organization IDs
 - [ ] Spreadsheet imports reject oversized, malformed, disguised, and over-limit files before writes
 - [ ] Evidence URLs reject unsafe schemes, credentials, local/private hosts, and provider lookalikes
-- [ ] Tailwind moved from runtime CDN to the build pipeline (remaining hardening)
+- [ ] Production `index.html` loads no third-party script (Tailwind is compiled at build time)
 - [ ] CSP header configured via Netlify `_headers` file
 - [ ] Supabase Auth password policy reviewed (min length, MFA where applicable)
 - [ ] Session token lifetime tuned to your risk tolerance (Supabase Auth → Settings)

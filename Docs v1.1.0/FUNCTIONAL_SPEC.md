@@ -1,4 +1,4 @@
-<!-- Version: 1.1.0 — Last updated: 2026-09-05 -->
+<!-- Version: 1.1.0 — Last updated: 2026-12-19 -->
 
 # Functional Specification
 
@@ -27,7 +27,9 @@ Role assignment is fixed at invite time. Only the Owner can promote another memb
 
 ### 3.1 Sign-in
 
-- Email magic-link only (no password). Supabase Auth sends a one-time link valid for a configurable expiry.
+- Email and password, through Supabase Auth. A new user creates an account on the sign-in screen (password of at least 6 characters, entered twice), confirms it from the email Supabase sends, then signs in. Returning users sign in with email and password.
+- **Forgot password:** the sign-in screen sends a Supabase password-reset email and always reports success, so it does not reveal whether an account exists. The emailed link opens a set-new-password dialog.
+- Invited users join through the emailed invitation link (see 3.3).
 - On first sign-in, the user has no organization and is redirected to Organization Setup.
 - On subsequent sign-ins, the last active organization is loaded automatically.
 
